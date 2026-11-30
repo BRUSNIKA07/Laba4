@@ -2,13 +2,13 @@ import { createServer } from 'node:http';
 import express, { type NextFunction, type Request, type Response } from 'express'; 
 import { authRouter } from './auth';
 import { config } from './config';
-import { repo } from ',/db';
+import { repo } from './db';
 import { asyncHandler, HttpError } from './http';
 import { savesRouter } from './saves';
 import { statsRouter } from './stats';
 
 const app = express();
-app.desable('x-powered-by');
+app.disable('x-powered-by');
 app.use(express.json( { limit: '2mb' }));
 
 // Проверка живой ли сервак
