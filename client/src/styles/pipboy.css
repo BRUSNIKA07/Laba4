@@ -145,7 +145,14 @@ input::placeholder { color: var(--fg-faint); }
 /* ---------- чат ---------- */
 .chat { height: 100%; display: flex; flex-direction: column; gap: 8px; }
 .chat-list { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--fg-faint); padding: 6px 10px; }
+.msg { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed var(--fg-faint); }
+.msg:last-child { border-bottom: none; }
 .msg.sys { color: var(--fg-dim); }
+.avatar { flex: none; width: 72px; height: 72px; border: 1px solid var(--fg-dim); background: #000; image-rendering: pixelated; object-fit: cover; }
+.avatar-sys { display: flex; align-items: center; justify-content: center; color: var(--fg-dim); font-size: 26px; text-shadow: none; }
+.msg-body { min-width: 0; flex: 1; }
+.msg-head { line-height: 1.1; margin-bottom: 2px; }
+.msg-text { overflow-wrap: anywhere; }
 .vote { border: 1px solid var(--fg-dim); padding: 4px 10px; }
 .vote-title { color: var(--amber); text-shadow: none; }
 .chat-in { display: flex; gap: 8px; border: 1px solid var(--fg-faint); padding: 6px 10px; }

@@ -2,11 +2,12 @@ import { defineStore } from 'pinia';
 import { computed, ref, shallowRef, triggerRef } from 'vue';
 import type { CommandResult, GameEvent, GameState, PlayerInfo } from '@outpost/shared';
 import { SoloSession } from '../game/session';
+import playerAvatar from '../assets/avatars/player.png';
 
 export type TabId = 'bunker' | 'battle' | 'stats' | 'duties' | 'chat' | 'console';
 export type LineKind = 'in' | 'ok' | 'err' | 'log' | 'sys';
 export interface ConsoleLine { id: number; kind: LineKind; text: string }
-export interface ChatMsg { id: number; from: string; text: string; at: number }
+export interface ChatMsg { id: number; from: string; text: string; at: number; avatar?: string }
 export interface TabDef { id: TabId; label: string; disabled: boolean }
 
 const MAX_LINES = 500;
@@ -57,8 +58,8 @@ export const useGameStore = defineStore('game', () => {
     if (lines.value.length > MAX_LINES) lines.value.splice(0, lines.value.length - MAX_LINES);
   }
 
-  function say(from: string, text: string): void {
-    chat.value.push({ id: nextId++, from, text, at: Date.now() });
+  function say(from: string, text: string, avatar?: string): void {
+    chat.value.push({ id: nextId++, from, text, at: Date.now(), avatar });
   }
 
   function setTab(id: TabId): void {
@@ -167,7 +168,7 @@ export const useGameStore = defineStore('game', () => {
       const r = exec(text.slice(1));
       say('СИСТЕМА', r.lines.join(' ') || (r.ok ? 'Готово.' : 'Не получилось.'));
     } else {
-      say(me.value?.name ?? '?', text);
+      say(me.value?.name ?? '?', text, playerAvatar);
     }
   }
 

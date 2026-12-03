@@ -26,7 +26,12 @@ watch(
   <div class="chat">
     <div ref="listEl" class="chat-list">
       <div v-for="m in g.chat" :key="m.id" class="msg" :class="{ sys: m.from === 'СИСТЕМА' }">
-        <span class="dim">{{ time(m.at) }}</span> <b>{{ m.from }}:</b> {{ m.text }}
+        <img v-if="m.avatar" class="avatar" :src="m.avatar" :alt="m.from" />
+        <div v-else class="avatar avatar-sys">ИИ</div>
+        <div class="msg-body">
+          <div class="msg-head"><b>{{ m.from }}</b> <span class="dim tiny">{{ time(m.at) }}</span></div>
+          <div class="msg-text">{{ m.text }}</div>
+        </div>
       </div>
     </div>
     <div v-if="st().phase === 'day'" class="vote">
