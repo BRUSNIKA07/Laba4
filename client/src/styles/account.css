@@ -1,0 +1,39 @@
+/* Окна входа и рейтинга. Берут цвета из ваших переменных (--fg, --fg-dim, --fg-faint)
+   и кнопки .btn из pipboy.css; запасные значения (после запятой) — из blueprint.css. */
+.lo-account{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+.lo-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:#000c}
+.lo-window{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#100b05;border:1px solid var(--fg,#d4a357);box-shadow:0 5px 20px #000b;font-size:14px;color:var(--fg,#d4a357)}
+.lo-window--wide{width:min(820px,100%)}
+.lo-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;border-bottom:1px solid var(--fg-faint,#875d30)}
+.lo-close{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lo-close:hover{color:#ffe5a9}
+.lo-body{padding:12px}
+
+.lo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lo-tab{font:inherit;font-size:13px;color:var(--fg-dim,#ba965d);background:transparent;border:1px solid var(--fg-faint,#875d30);padding:3px 10px;cursor:pointer}
+.lo-tab:hover{color:var(--fg,#d4a357);border-color:var(--fg,#d4a357)}
+.lo-tab.is-active{color:#100b05;background:var(--fg,#d4a357);border-color:var(--fg,#d4a357)}
+
+.lo-form{display:flex;flex-direction:column;gap:10px}
+.lo-label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--fg-dim,#ba965d)}
+.lo-input{font:inherit;font-size:14px;color:var(--fg,#d4a357);background:#080705;border:1px solid var(--fg-faint,#875d30);padding:6px 8px;caret-color:var(--fg,#d4a357)}
+.lo-input:focus{outline:none;border-color:var(--fg,#d4a357)}
+.lo-hint{margin:0;font-size:12px;color:var(--fg-dim,#ba965d)}
+.lo-error{margin:0;font-size:13px;color:#ff8663}
+.lo-wide{width:100%;margin-top:6px}
+
+.lo-hello{margin:0 0 10px}
+.lo-hello strong{font-weight:normal;color:#ffe0a8}
+.lo-stats{margin:0 0 10px}
+.lo-stats>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--fg-faint,#875d30)}
+.lo-stats dt{color:var(--fg-dim,#ba965d)}
+.lo-stats dd{margin:0}
+
+.lo-table-wrap{overflow-x:auto}
+.lo-table{width:100%;border-collapse:collapse}
+.lo-table th,.lo-table td{padding:5px 9px;text-align:right;white-space:nowrap;border-bottom:1px dashed var(--fg-faint,#875d30)}
+.lo-table th{font-size:12px;font-weight:normal;color:var(--fg-dim,#ba965d)}
+.lo-table th:nth-child(2),.lo-table td:nth-child(2){text-align:left}
+.lo-table th:first-child,.lo-table td:first-child{text-align:center}
+.lo-table tr.is-me td{background:#241a0e;color:#ffe0a8}
