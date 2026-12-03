@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import '../../styles/account.css';
-import { useAccount } from '../account';
+import '../styles/account.css';
+import { useAccount } from './account';
 import AuthModal from './AuthModal.vue';
 import LeaderboardModal from './LeaderboardModal.vue';
 

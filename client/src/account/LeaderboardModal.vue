@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { formatTime, useAccount, type LeaderRow, type LeaderSort } from '../account';
+import { formatTime, useAccount, type LeaderRow, type LeaderSort } from './account';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ (e: 'close'): void }>();
